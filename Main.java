@@ -1,91 +1,67 @@
+package radiobuttondemo;
+
+import java.awt.BorderLayout;
+import java.awt.Font;
 import javax.swing.*;
-import java.awt.*;
-import java.awt.event.*;
 
-public class Main extends JFrame {
+public class RadioButtonDemo extends JFrame {
 
-    private JLabel lblPet;
+    JLabel lblImage;
+    JRadioButton rbBird, rbCat, rbDog, rbRabbit, rbPig;
+    ButtonGroup group;
 
-    public Main() {
-
+    public RadioButtonDemo() {
         setTitle("Pet Selector");
-        setSize(500,400);
+        setSize(500, 450);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLocationRelativeTo(null);
 
-        JLabel heading = new JLabel("Select Your Favourite Pet", JLabel.CENTER);
-        heading.setFont(new Font("Arial", Font.BOLD,20));
+        JLabel title = new JLabel("Select Your Favourite Pet", SwingConstants.CENTER);
+        title.setFont(new Font("Arial", Font.BOLD, 20));
 
-        lblPet = new JLabel("No Pet Selected", JLabel.CENTER);
-        lblPet.setFont(new Font("Arial", Font.BOLD,18));
+        JPanel radioPanel = new JPanel();
 
-        JRadioButton bird = new JRadioButton("Bird");
-        JRadioButton cat = new JRadioButton("Cat");
-        JRadioButton dog = new JRadioButton("Dog");
-        JRadioButton rabbit = new JRadioButton("Rabbit");
-        JRadioButton pig = new JRadioButton("Pig");
+        rbBird = new JRadioButton("Bird");
+        rbCat = new JRadioButton("Cat");
+        rbDog = new JRadioButton("Dog");
+        rbRabbit = new JRadioButton("Rabbit");
+        rbPig = new JRadioButton("Pig");
 
-        ButtonGroup group = new ButtonGroup();
-        group.add(bird);
-        group.add(cat);
-        group.add(dog);
-        group.add(rabbit);
-        group.add(pig);
+        group = new ButtonGroup();
+        group.add(rbBird);
+        group.add(rbCat);
+        group.add(rbDog);
+        group.add(rbRabbit);
+        group.add(rbPig);
 
-        JPanel panel = new JPanel();
-        panel.add(bird);
-        panel.add(cat);
-        panel.add(dog);
-        panel.add(rabbit);
-        panel.add(pig);
+        radioPanel.add(rbBird);
+        radioPanel.add(rbCat);
+        radioPanel.add(rbDog);
+        radioPanel.add(rbRabbit);
+        radioPanel.add(rbPig);
 
-        bird.addActionListener(new ActionListener() {
-            public void actionPerformed(ActionEvent e) {
-                lblPet.setText("🐦 Bird");
-                JOptionPane.showMessageDialog(null,"You selected Bird");
-            }
-        });
+        lblImage = new JLabel();
+        lblImage.setHorizontalAlignment(SwingConstants.CENTER);
 
-        cat.addActionListener(new ActionListener() {
-            public void actionPerformed(ActionEvent e) {
-                lblPet.setText("🐱 Cat");
-                JOptionPane.showMessageDialog(null,"You selected Cat");
-            }
-        });
+        add(title, BorderLayout.NORTH);
+        add(lblImage, BorderLayout.CENTER);
+        add(radioPanel, BorderLayout.SOUTH);
 
-        dog.addActionListener(new ActionListener() {
-            public void actionPerformed(ActionEvent e) {
-                lblPet.setText("🐶 Dog");
-                JOptionPane.showMessageDialog(null,"You selected Dog");
-            }
-        });
+        rbBird.addActionListener(e -> showPet("Bird", "/images/bird.png"));
+        rbCat.addActionListener(e -> showPet("Cat", "/images/cat.png"));
+        rbDog.addActionListener(e -> showPet("Dog", "/images/dog.png"));
+        rbRabbit.addActionListener(e -> showPet("Rabbit", "/images/rabbit.png"));
+        rbPig.addActionListener(e -> showPet("Pig", "/images/pig.png"));
+    }
 
-        rabbit.addActionListener(new ActionListener() {
-            public void actionPerformed(ActionEvent e) {
-                lblPet.setText("🐰 Rabbit");
-                JOptionPane.showMessageDialog(null,"You selected Rabbit");
-            }
-        });
-
-        pig.addActionListener(new ActionListener() {
-            public void actionPerformed(ActionEvent e) {
-                lblPet.setText("🐷 Pig");
-                JOptionPane.showMessageDialog(null,"You selected Pig");
-            }
-        });
-
-        add(heading, BorderLayout.NORTH);
-        add(lblPet, BorderLayout.CENTER);
-        add(panel, BorderLayout.SOUTH);
-
-        setVisible(true);
+    private void showPet(String pet, String image) {
+        lblImage.setIcon(new ImageIcon(getClass().getResource(image)));
+        JOptionPane.showMessageDialog(this, "You selected " + pet);
     }
 
     public static void main(String[] args) {
-        SwingUtilities.invokeLater(new Runnable() {
-            public void run() {
-                new Main();
-            }
+        SwingUtilities.invokeLater(() -> {
+            new RadioButtonDemo().setVisible(true);
         });
     }
 }
